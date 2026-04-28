@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EAFIT RideMate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+        colors: {
+          ink: {
+            900: '#0B1437',
+            800: '#0F1B4C',
+            700: '#15225C',
+            600: '#1E2C70',
+          },
+          paper: '#F4F5F8',
+          chip:  '#E8EAF1',
+          line:  '#E3E5EC',
+          mute:  '#6B7290',
+          ok:    '#1FA463',
+          okSoft:'#D9F0E2',
+          warn:  '#A86B00',
+          warnSoft:'#F7E7C7',
+          star:  '#F4B400',
+        },
+        borderRadius: { '2xl': '1rem', '3xl': '1.25rem' }
+      }
+    }
+  }
+</script>
+<style>
+  html, body { font-family: 'Inter', sans-serif; background:#EDEEF2; }
+  .noscroll::-webkit-scrollbar { display:none; }
+  .noscroll { scrollbar-width: none; }
+
+  /* ---------- Microinteractions (subtle, professional) ---------- */
+  :root {
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --t-fast: 140ms;
+    --t-base: 220ms;
+    --t-slow: 420ms;
+  }
+
+  /* Buttons: hover lift + press */
+  .mi-btn {
+    transition: transform var(--t-fast) var(--ease),
+                background-color var(--t-base) var(--ease),
+                color var(--t-base) var(--ease),
+                border-color var(--t-base) var(--ease),
+                box-shadow var(--t-base) var(--ease),
+                opacity var(--t-base) var(--ease);
+    will-change: transform;
+  }
+  .mi-btn:hover:not(:disabled) { transform: translateY(-1px) scale(1.005); }
+  .mi-btn:active:not(:disabled) { transform: scale(0.97); }
+
+  /* Primary button color shift */
+  .mi-btn-primary:hover:not(:disabled) { background-color: #15225C; }
+  .mi-btn-ghost:hover:not(:disabled)   { background-color: rgba(15, 27, 76, 0.04); }
+
+  /* Cards: very subtle elevation on hover */
+  .mi-card {
+    transition: transform var(--t-base) var(--ease),
+                box-shadow var(--t-base) var(--ease),
+                border-color var(--t-base) var(--ease);
+  }
+  .mi-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -10px rgba(11, 20, 55, 0.18);
+    border-color: #D6D9E2;
+  }
+
+  /* Inputs: focus border transition */
+  .mi-input {
+    transition: background-color var(--t-base) var(--ease),
+                box-shadow var(--t-base) var(--ease),
+                border-color var(--t-base) var(--ease);
+  }
+  .mi-input:focus { background-color: #fff; box-shadow: 0 0 0 2px rgba(15, 27, 76, 0.35); }
+
+  /* Chips */
+  .mi-chip { transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-fast) var(--ease); }
+  .mi-chip:active { transform: scale(0.97); }
+
+  /* Screen fade + slide */
+  .mi-screen { animation: screenIn var(--t-slow) var(--ease) both; }
+  @keyframes screenIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Status step transition (color + dot scale) */
+  .mi-step-dot { transition: background-color var(--t-base) var(--ease), color var(--t-base) var(--ease), transform var(--t-base) var(--ease); }
+  .mi-step-label { transition: color var(--t-base) var(--ease); }
+  .mi-step-line { transition: background-color var(--t-slow) var(--ease); }
+  .mi-step-active .mi-step-dot { transform: scale(1.06); }
+
+  /* Star highlight */
+  .mi-star { transition: transform var(--t-fast) var(--ease), filter var(--t-base) var(--ease); }
+  .mi-star:hover { transform: scale(1.08); }
+  .mi-star.is-on { filter: drop-shadow(0 1px 2px rgba(244, 180, 0, 0.45)); }
+
+  /* Loading spinner */
+  .mi-spin { animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Pulse for pending payment row */
+  .mi-pulse { animation: pulse 2.6s var(--ease) infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+  /* OTP input focus */
+  .mi-otp { transition: border-color var(--t-base) var(--ease), background-color var(--t-base) var(--ease), transform var(--t-fast) var(--ease); }
+  .mi-otp:focus { transform: translateY(-1px); }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen">
+  <div id="root"></div>
+
+  <script type="text/babel" src="src/icons.jsx"></script>
+  <script type="text/babel" src="src/ui.jsx"></script>
+  <script type="text/babel" src="src/store.jsx"></script>
+  <script type="text/babel" src="src/screens/Login.jsx"></script>
+  <script type="text/babel" src="src/screens/Register.jsx"></script>
+  <script type="text/babel" src="src/screens/Verify.jsx"></script>
+  <script type="text/babel" src="src/screens/Payment.jsx"></script>
+  <script type="text/babel" src="src/screens/Role.jsx"></script>
+  <script type="text/babel" src="src/screens/HomePassenger.jsx"></script>
+  <script type="text/babel" src="src/screens/Routes.jsx"></script>
+  <script type="text/babel" src="src/screens/RideDetail.jsx"></script>
+  <script type="text/babel" src="src/screens/ActiveRide.jsx"></script>
+  <script type="text/babel" src="src/screens/HomeDriver.jsx"></script>
+  <script type="text/babel" src="src/screens/CreateRide.jsx"></script>
+  <script type="text/babel" src="src/screens/Earnings.jsx"></script>
+  <script type="text/babel" src="src/app.jsx"></script>
+</body>
+</html>
